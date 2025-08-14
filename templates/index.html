@@ -1,0 +1,42 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>student registration</title> 
+</head> 
+<body> 
+    <center> 
+     <h1>departments List</h1> 
+ 
+    <form method="POST" action="/add_department"> 
+        <input type="text" name="name" placeholder="Name" required><br><br> 
+        
+        <button type="submit">Add Student</button><br><br> 
+    </form> 
+ 
+    <table border="1" cellpadding="5" cellspacing="0"> 
+        <tr> 
+            <th>ID</th> 
+            <th>Name</th> 
+            <th>Faculty</th> 
+            <th>Action</th> 
+ 
+        </tr> 
+        {% for department in departments %} 
+        <tr> 
+            <td>{{ department.id }}</td> 
+            <td>{{ department.name }}</td> 
+            <td>{{ department.faculty }}</td> 
+            <td> 
+                <a href="/edit_department/{{ department.id }}">Edit</a> | 
+                <a href="/delete_departments/{{ department.id }}" onclick="return 
+confirm('Are you sure?');">Delete</a> 
+            </td> 
+     
+        </tr> 
+        {% endfor %} 
+    </table> 
+   </center> 
+</body> 
+</html> 
